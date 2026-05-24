@@ -23,9 +23,10 @@ services:
   migrations:
     build:
       context: .
-    command:
-      - alembic upgrade head
+    command: ["alembic", "upgrade", "head"]
     container_name: digital_bank_migrations
+    env_file:
+      - .env
     networks:
       - network
     depends_on:
