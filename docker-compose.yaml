@@ -3,6 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: digital_bank_app
     labels:
       - "author=wittiden"
       - "project=DigitalBank"
@@ -12,9 +13,21 @@ services:
     networks:
       - network
     ports:
-      - "8000:8000"
+      - "${APP_PORT}:8000"
     env_file:
       - .env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  migrations:
+    build:
+      context: .
+    command:
+      - alembic upgrade head
+    container_name: digital_bank_migrations
+    networks:
+      - network
     depends_on:
       db:
         condition: service_healthy
@@ -26,7 +39,7 @@ services:
     networks:
       - network
     ports:
-      - "5432:5432"
+      - "${DB_PORT}:5432"
     environment:
       - POSTGRES_PASSWORD=${DB_PASS}
       - POSTGRES_DB=${DB_NAME}
@@ -38,6 +51,21 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: digital_bank_pgadmin
+    restart: always
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=${PGADMIN_EMAIL}
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PASS}
+    ports:
+      - "${PGADMIN_PORT}:80"
+    networks:
+      - network
+    depends_on:
+      db:
+        condition: service_healthy
 
 
 networks:
