@@ -1,15 +1,16 @@
 #database, orm, migrations
 asyncpg~=0.31.0
-sqlalchemy~=2.0.49
+sqlalchemy~=2.0.50
 alembic~=1.18.4
 
 #api & DI
-fastapi~=0.136.1
-uvicorn~=0.46.0
+fastapi~=0.136.3
+uvicorn~=0.48.0
+gunicorn~=26.0.0
 dishka~=1.10.1
 
 #auth
-pyjwt[crypto]~=2.12.1
+pyjwt[crypto]~=2.13.0
 bcrypt~=5.0.0
 
 #validation
@@ -22,4 +23,4 @@ loguru~=0.7.3
 #pipeline
 pre-commit~=4.6.0
 pyright~=1.1.409
-ruff~=0.15.13
+ruff~=0.15.14

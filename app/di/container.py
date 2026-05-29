@@ -5,6 +5,8 @@ from dishka import AsyncContainer, Provider, Scope, make_async_container, provid
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker, create_async_engine
 
 from app.core.settings.jwt import JWTSettings
+from app.core.settings.server.adapters import GunicornAdapter, UvicornAdapter
+from app.core.settings.server.config import ServerSettings
 from app.database.config import Settings
 from app.modules.auth.repository.commands import AuthCommandsRepository
 from app.modules.auth.repository.queries import AuthQueriesRepository
@@ -328,6 +330,30 @@ class OperationServiceProvider(Provider):
         return ExchangeBalanceService(wallet_queries, balance_commands, balance_queries, create_service, update_service)
 
 
+class ServerSettingsProvider(Provider):
+    """Провайдер для создания настроек серверов"""
+
+    scope = Scope.APP
+
+    @provide
+    def server_settings(self) -> ServerSettings:
+        return ServerSettings()
+
+
+class ServerAdapterProvider(Provider):
+    """Провайдер для создания серверных адаптеров"""
+
+    scope = Scope.APP
+
+    @provide
+    def uvicorn_adapter(self, server_settings: ServerSettings) -> UvicornAdapter:
+        return UvicornAdapter(server_settings)
+
+    @provide
+    def gunicorn_adapter(self, server_settings: ServerSettings) -> GunicornAdapter:
+        return GunicornAdapter(server_settings)
+
+
 def build_async_container() -> AsyncContainer:
     return make_async_container(
         DBSettingsProvider(),
@@ -346,6 +372,8 @@ def build_async_container() -> AsyncContainer:
         BalanceServiceProvider(),
         OperationServiceProvider(),
         CurrentUserServiceProvider(),
+        ServerSettingsProvider(),
+        ServerAdapterProvider(),
     )
 
 

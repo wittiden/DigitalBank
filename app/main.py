@@ -1,3 +1,4 @@
+import sys
 from contextlib import asynccontextmanager
 
 from dishka.integrations.fastapi import setup_dishka
@@ -8,23 +9,51 @@ from app.api.v1.routers import routers
 from app.common.exceptions.exceptions import RouterError
 from app.common.exceptions.handler import app_exception_handler
 from app.core.settings.logger import add_logger
+from app.core.settings.server.adapters import GunicornAdapter, UvicornAdapter
+from app.core.settings.server.config import ServerSettings
 from app.di.container import async_container
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info('Application start')
+    if '--gunicorn' in sys.argv:
+        server = 'gunicorn'
+
+    elif '--uvicorn' in sys.argv:
+        server = 'uvicorn'
+    else:
+        server = 'unknown'
+
+    logger.info(f'Application start on {server} server')
 
     yield
 
     logger.info('Application end')
 
 
-add_logger()
+def main() -> None:
+    add_logger()
 
-app = FastAPI(lifespan=lifespan)
-app.add_exception_handler(RouterError, app_exception_handler)
-setup_dishka(async_container, app)
+    app = FastAPI(lifespan=lifespan)
+    app.add_exception_handler(RouterError, app_exception_handler)
+    setup_dishka(async_container, app)
 
-for router in routers:
-    app.include_router(router)
+    for router in routers:
+        app.include_router(router)
+
+    config = ServerSettings()
+
+    if '--gunicorn' in sys.argv:
+        adapter = GunicornAdapter(config)
+        adapter.run_server(app)
+
+    elif '--uvicorn' in sys.argv:
+        adapter = UvicornAdapter(config)
+        adapter.run_server(app)
+    else:
+        logger.error('Не указан сервер для запуска')
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
