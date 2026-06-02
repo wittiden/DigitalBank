@@ -11,6 +11,9 @@ class LogMiddleware(BaseHTTPMiddleware):
     """Middleware для логов"""
 
     async def dispatch(self, request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+        if not request.url.path.startswith('/api/'):
+            return await call_next(request)
+
         request_id = str(uuid4())
         start_time = perf_counter()
 
