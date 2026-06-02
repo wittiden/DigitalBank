@@ -1,4 +1,4 @@
-from app.database.models import BalanceModel
+from app.infrastructure.database.models import BalanceModel
 from app.modules.balances.exceptions import BalanceIsFrozenError, BalanceLimitError, BalanceNotFoundError
 
 

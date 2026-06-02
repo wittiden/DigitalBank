@@ -30,6 +30,8 @@ class GunicornAdapter(ServerAdapter):
             'workers': config.SERVER_WORKERS,
             'worker_class': config.SERVER_WORKER_CLASS,
             'reload': config.SERVER_RELOAD,
+            'timeout': config.SERVER_TIMEOUT,
+            'accesslog': config.SERVER_GUNICORN_ACCESS_LOG,
         }
 
     def run_server(self, application: FastAPI) -> None:
@@ -66,6 +68,8 @@ class UvicornAdapter(ServerAdapter):
             'host': config.SERVER_HOST,
             'port': config.SERVER_PORT,
             'reload': config.SERVER_RELOAD,
+            'timeout_keep_alive': config.SERVER_TIMEOUT,
+            'access_log': config.SERVER_UVICORN_ACCESS_LOG,
         }
 
     def run_server(self, application: FastAPI) -> None:

@@ -14,7 +14,7 @@ from app.modules.transactions.service.guards import TrnGuards
 from app.modules.users.service.guards import UserGuards
 
 if TYPE_CHECKING:
-    from app.database.models import TransactionModel, UserModel
+    from app.infrastructure.database.models import TransactionModel, UserModel
     from app.modules.transactions.repository.commands import TrnCommandsRepository
     from app.modules.transactions.repository.queries import TrnQueriesRepository
 

@@ -5,11 +5,11 @@ from sqlalchemy import Enum, ForeignKey, Index, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.common.enums.wallet_enums import WalletTypesEnum
-from app.database.base import Base
+from app.infrastructure.database.base import Base
 
 if TYPE_CHECKING:
-    from app.database.models.balance import BalanceModel
-    from app.database.models.user import UserModel
+    from app.infrastructure.database.models.balance import BalanceModel
+    from app.infrastructure.database.models.user import UserModel
 
 
 class WalletModel(Base):

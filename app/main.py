@@ -5,13 +5,16 @@ from dishka.integrations.fastapi import setup_dishka
 from fastapi import FastAPI
 from loguru import logger
 
-from app.api.v1.routers import routers
+from app.api.v1.routers import include_routers
 from app.common.exceptions.exceptions import RouterError
 from app.common.exceptions.handler import app_exception_handler
+from app.core.settings.cors.config import MiddlewareConfig
+from app.core.settings.cors.middleware import setup_cors
 from app.core.settings.logger import add_logger
 from app.core.settings.server.adapters import GunicornAdapter, UvicornAdapter
 from app.core.settings.server.config import ServerSettings
 from app.di.container import async_container
+from app.infrastructure.middleware.middlewares import include_middleware
 
 
 @asynccontextmanager
@@ -37,9 +40,11 @@ def main() -> None:
     app = FastAPI(lifespan=lifespan)
     app.add_exception_handler(RouterError, app_exception_handler)
     setup_dishka(async_container, app)
+    include_routers(app)
+    include_middleware(app)
 
-    for router in routers:
-        app.include_router(router)
+    cors_settings = MiddlewareConfig()
+    setup_cors(app, cors_settings)
 
     config = ServerSettings()
 

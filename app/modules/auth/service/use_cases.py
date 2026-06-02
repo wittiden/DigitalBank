@@ -16,7 +16,7 @@ from app.modules.users.service.guards import UserGuards
 
 if TYPE_CHECKING:
     from app.core.settings.jwt import JWTSettings
-    from app.database.models import UserModel
+    from app.infrastructure.database.models import UserModel
     from app.modules.users.repository.queries import UserQueriesRepository
 
 

@@ -7,7 +7,8 @@ from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 from app.core.settings.jwt import JWTSettings
 from app.core.settings.server.adapters import GunicornAdapter, UvicornAdapter
 from app.core.settings.server.config import ServerSettings
-from app.database.config import Settings
+from app.infrastructure.database.config import Settings
+from app.infrastructure.unit_of_work.uow import UnitOfWork
 from app.modules.auth.repository.commands import AuthCommandsRepository
 from app.modules.auth.repository.queries import AuthQueriesRepository
 from app.modules.auth.service.use_cases import AuthService, ManageTokenService, ShowCurrentUserService
@@ -24,7 +25,6 @@ from app.modules.users.service.use_cases import CreateUserService, DeleteUserSer
 from app.modules.wallets.repository.commands import WalletCommandsRepository
 from app.modules.wallets.repository.queries import WalletQueriesRepository
 from app.modules.wallets.service.use_cases import CreateWalletService, DeleteWalletService, ManageWalletService, ShowWalletService, UpdateWalletService
-from app.unit_of_work.uow import UnitOfWork
 
 
 class DBSettingsProvider(Provider):

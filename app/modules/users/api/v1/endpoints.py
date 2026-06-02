@@ -4,10 +4,10 @@ from dishka.integrations.fastapi import FromDishka, inject
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import CurrentAdmin, CurrentUser
+from app.infrastructure.unit_of_work.uow import UnitOfWork
 from app.modules.users.contracts.responses import FullUserInfoResponse, SecurityUserInfoResponse
 from app.modules.users.contracts.schemas import CreateUserSchema, UpdateUserSchema
 from app.modules.users.service.use_cases import CreateUserService, DeleteUserService, ManageUserService, ShowUserService, UpdateUserService
-from app.unit_of_work.uow import UnitOfWork
 
 user_router = APIRouter(prefix='/api/v1/users', tags=['users'])
 admin_router = APIRouter(prefix='/api/v1/admin/users', tags=['admin'])

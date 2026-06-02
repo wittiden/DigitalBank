@@ -4,7 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.enums.user_enums import UserStatusesEnum
-from app.database.models.user import UserModel
+from app.infrastructure.database.models.user import UserModel
 from app.modules.users.exceptions import InvalidFieldError
 
 

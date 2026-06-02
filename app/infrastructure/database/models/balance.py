@@ -6,10 +6,10 @@ from sqlalchemy import Enum, ForeignKey, Index, Numeric, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.common.enums.balance_enums import BalanceTypesEnum
-from app.database.base import Base
+from app.infrastructure.database.base import Base
 
 if TYPE_CHECKING:
-    from app.database.models.wallet import WalletModel
+    from app.infrastructure.database.models.wallet import WalletModel
 
 
 class BalanceModel(Base):

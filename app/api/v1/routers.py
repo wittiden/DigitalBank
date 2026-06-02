@@ -1,3 +1,5 @@
+from fastapi import FastAPI
+
 from app.api.v1.endpoints import health_router
 from app.modules.auth.api.v1.endpoints import auth_router
 from app.modules.balances.api.v1.endpoints import admin_balance_router, user_balance_router
@@ -18,3 +20,8 @@ routers = [
     admin_trn_router,
     operation_router,
 ]
+
+
+def include_routers(app: FastAPI):
+    for router in routers:
+        app.include_router(router)

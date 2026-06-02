@@ -5,7 +5,7 @@ from app.modules.auth.exceptions import ForbiddenError
 from app.modules.users.exceptions import UserIsAlreadyBlockedError, UserIsAlreadyUnBlockedError, UserNotFoundError
 
 if TYPE_CHECKING:
-    from app.database.models import UserModel
+    from app.infrastructure.database.models import UserModel
 
 
 class UserGuards:

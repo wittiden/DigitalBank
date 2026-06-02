@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.enums.balance_enums import BalanceTypesEnum
-from app.database.models import BalanceModel
+from app.infrastructure.database.models import BalanceModel
 from app.modules.balances.exceptions import InvalidFieldError
 
 

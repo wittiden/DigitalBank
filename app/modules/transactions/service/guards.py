@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from app.modules.transactions.exceptions import TrnNotFoundError
 
 if TYPE_CHECKING:
-    from app.database.models import TransactionModel
+    from app.infrastructure.database.models import TransactionModel
 
 
 class TrnGuards:

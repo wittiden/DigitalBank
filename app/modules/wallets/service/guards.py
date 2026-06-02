@@ -11,7 +11,7 @@ from app.modules.wallets.exceptions import (
 from app.modules.wallets.service.utils import verify_pin
 
 if TYPE_CHECKING:
-    from app.database.models import WalletModel
+    from app.infrastructure.database.models import WalletModel
 
 
 class WalletGuards:

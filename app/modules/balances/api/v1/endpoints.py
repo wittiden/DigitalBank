@@ -4,10 +4,10 @@ from dishka.integrations.fastapi import FromDishka, inject
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import CurrentAdmin, CurrentUser
+from app.infrastructure.unit_of_work.uow import UnitOfWork
 from app.modules.balances.contracts.responses import FullBalanceInfoResponse, SecurityBalanceInfoResponse
 from app.modules.balances.contracts.schemas import CloseBalanceSchema, CreateBalanceSchema
 from app.modules.balances.service.use_cases import CreateBalanceService, DeleteBalanceService, ManageBalanceService, ShowBalanceService
-from app.unit_of_work.uow import UnitOfWork
 
 user_balance_router = APIRouter(prefix='/api/v1/balances', tags=['balance'])
 admin_balance_router = APIRouter(prefix='/api/v1/admin/balances', tags=['balance'])

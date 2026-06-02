@@ -2,10 +2,10 @@ from dishka.integrations.fastapi import FromDishka, inject
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import CurrentUser
+from app.infrastructure.unit_of_work.uow import UnitOfWork
 from app.modules.auth.contracts.responses import TokenInfoResponse
 from app.modules.auth.contracts.schema import LoginUserSchema, RefreshTokensSchema
 from app.modules.auth.service.use_cases import AuthService
-from app.unit_of_work.uow import UnitOfWork
 
 auth_router = APIRouter(prefix='/api/v1/auth', tags=['auth'])
 

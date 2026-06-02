@@ -4,7 +4,7 @@ from app.modules.auth.exceptions import RefreshTokenNotFoundError, UserIsBlocked
 from app.modules.auth.service.utils import verify_pass
 
 if TYPE_CHECKING:
-    from app.database.models import RefreshTokenModel, UserModel
+    from app.infrastructure.database.models import RefreshTokenModel, UserModel
 
 
 class AuthGuards:

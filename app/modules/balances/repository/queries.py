@@ -3,7 +3,7 @@ from uuid import UUID
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models import BalanceModel
+from app.infrastructure.database.models import BalanceModel
 
 
 class BalanceQueriesRepository:

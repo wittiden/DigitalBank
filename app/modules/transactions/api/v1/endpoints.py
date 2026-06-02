@@ -4,9 +4,9 @@ from dishka.integrations.fastapi import FromDishka, inject
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import CurrentAdmin
+from app.infrastructure.unit_of_work.uow import UnitOfWork
 from app.modules.transactions.contracts.responses import FullTrnInfoResponse
 from app.modules.transactions.service.use_cases import ShowTrnService
-from app.unit_of_work.uow import UnitOfWork
 
 admin_trn_router = APIRouter(prefix='/api/v1/admin/transactions', tags=['transactions'])
 

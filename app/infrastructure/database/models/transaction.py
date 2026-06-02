@@ -6,7 +6,7 @@ from sqlalchemy import Enum, ForeignKey, Numeric, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.common.enums.transaction_enums import TransactionStatusesEnum, TransactionTypesEnum
-from app.database.base import Base
+from app.infrastructure.database.base import Base
 
 
 class TransactionModel(Base):

@@ -8,6 +8,7 @@ fastapi~=0.136.3
 uvicorn~=0.48.0
 gunicorn~=26.0.0
 dishka~=1.10.1
+slowapi~=0.1.9
 
 #auth
 pyjwt[crypto]~=2.13.0

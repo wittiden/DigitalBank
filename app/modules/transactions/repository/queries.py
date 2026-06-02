@@ -3,7 +3,7 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models import TransactionModel
+from app.infrastructure.database.models import TransactionModel
 
 
 class TrnQueriesRepository:

@@ -4,7 +4,7 @@ from dishka.integrations.fastapi import FromDishka, inject
 from fastapi import APIRouter, Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from app.database.models import UserModel
+from app.infrastructure.database.models import UserModel
 from app.modules.auth.service.use_cases import ShowCurrentUserService
 
 health_router = APIRouter(prefix='/api/v1', tags=['health'])
@@ -30,6 +30,6 @@ CurrentUser = Annotated[UserModel, Depends(current_user)]
 CurrentAdmin = Annotated[UserModel, Depends(current_admin)]
 
 
-@health_router.get('/health')
+@health_router.get('/health', summary='Health check')
 async def health_check_endpoint() -> dict[str, str]:
     return {'status': 'healthy'}

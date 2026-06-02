@@ -5,7 +5,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.enums.wallet_enums import WalletTypesEnum
-from app.database.models import WalletModel
+from app.infrastructure.database.models import WalletModel
 from app.modules.wallets.exceptions import InvalidFieldError
 
 

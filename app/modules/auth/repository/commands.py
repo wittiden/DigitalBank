@@ -3,7 +3,7 @@ from datetime import datetime
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.database.models.refresh import RefreshTokenModel
+from app.infrastructure.database.models import RefreshTokenModel
 from app.modules.auth.exceptions import InvalidFieldError
 
 

@@ -4,10 +4,10 @@ from dishka.integrations.fastapi import FromDishka, inject
 from fastapi import APIRouter
 
 from app.api.v1.endpoints import CurrentAdmin, CurrentUser
+from app.infrastructure.unit_of_work.uow import UnitOfWork
 from app.modules.wallets.contracts.responses import FullWalletInfoResponse, SecurityWalletInfoResponse
 from app.modules.wallets.contracts.schemas import CloseWalletSchema, CreateWalletSchema, UpdateParamsWalletSchema, UpdateWalletSchema
 from app.modules.wallets.service.use_cases import CreateWalletService, DeleteWalletService, ManageWalletService, ShowWalletService, UpdateWalletService
-from app.unit_of_work.uow import UnitOfWork
 
 user_wallet_router = APIRouter(prefix='/api/v1/wallets', tags=['wallets'])
 admin_wallet_router = APIRouter(prefix='/api/v1/admin/wallets', tags=['wallets'])

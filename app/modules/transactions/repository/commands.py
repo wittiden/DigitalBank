@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.common.enums.transaction_enums import TransactionStatusesEnum, TransactionTypesEnum
-from app.database.models import TransactionModel
+from app.infrastructure.database.models import TransactionModel
 from app.modules.transactions.exceptions import InvalidFieldError
 
 

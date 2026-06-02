@@ -13,7 +13,7 @@ from app.modules.users.service.guards import UserGuards
 from app.modules.users.service.utils import hash_pass
 
 if TYPE_CHECKING:
-    from app.database.models.user import UserModel
+    from app.infrastructure.database.models.user import UserModel
     from app.modules.users.repository.commands import UserCommandsRepository
     from app.modules.users.repository.queries import UserQueriesRepository
 

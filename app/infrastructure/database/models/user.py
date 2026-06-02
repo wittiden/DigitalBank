@@ -5,10 +5,10 @@ from sqlalchemy import Enum, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.common.enums.user_enums import UserStatusesEnum
-from app.database.base import Base
+from app.infrastructure.database.base import Base
 
 if TYPE_CHECKING:
-    from app.database.models.wallet import WalletModel
+    from app.infrastructure.database.models.wallet import WalletModel
 
 
 class UserModel(Base):

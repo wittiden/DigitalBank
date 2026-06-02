@@ -13,7 +13,7 @@ from app.modules.wallets.service.guards import WalletGuards
 from app.modules.wallets.service.utils import hash_pin, verify_pin
 
 if TYPE_CHECKING:
-    from app.database.models import UserModel
+    from app.infrastructure.database.models import UserModel
     from app.modules.wallets.repository.commands import WalletCommandsRepository
     from app.modules.wallets.repository.queries import WalletQueriesRepository
 
