@@ -1,13 +1,11 @@
 from typing import Annotated
 
 from dishka.integrations.fastapi import FromDishka, inject
-from fastapi import APIRouter, Depends, Request
+from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.infrastructure.database.models import UserModel
 from app.modules.auth.service.use_cases import ShowCurrentUserService
-
-health_router = APIRouter(prefix='/api/v1', tags=['health'])
 
 security = HTTPBearer()
 
@@ -28,8 +26,3 @@ async def current_admin(service: FromDishka[ShowCurrentUserService], token: str 
 
 CurrentUser = Annotated[UserModel, Depends(current_user)]
 CurrentAdmin = Annotated[UserModel, Depends(current_admin)]
-
-
-@health_router.get('/health', summary='Health check')
-async def health_check_endpoint(request: Request) -> dict[str, str]:
-    return {'status': 'healthy'}

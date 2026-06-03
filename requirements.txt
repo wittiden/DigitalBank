@@ -2,6 +2,7 @@
 asyncpg~=0.31.0
 sqlalchemy~=2.0.50
 alembic~=1.18.4
+redis~=8.0.0
 
 #api & DI
 fastapi~=0.136.3
