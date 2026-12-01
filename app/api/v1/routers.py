@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api.v1.endpoints import health_router
+from app.infrastructure.healthcheck.api.v1.endpoints import health_router
 from app.modules.auth.api.v1.endpoints import auth_router
 from app.modules.balances.api.v1.endpoints import admin_balance_router, user_balance_router
 from app.modules.operations.api.v1.endpoints import operation_router
