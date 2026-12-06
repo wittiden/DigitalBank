@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class DepositSchema(BaseModel):
@@ -8,7 +8,7 @@ class DepositSchema(BaseModel):
 
     address: str
     pin: str
-    amount: Decimal
+    amount: Decimal = Field(gt=0)
     currency: str
 
 
@@ -17,7 +17,7 @@ class WithdrawSchema(BaseModel):
 
     address: str
     pin: str
-    amount: Decimal
+    amount: Decimal = Field(gt=0)
     currency: str
 
 
@@ -27,7 +27,7 @@ class TransferSchema(BaseModel):
     from_address: str
     pin: str
     to_address: str
-    amount: Decimal
+    amount: Decimal = Field(gt=0)
     currency: str
 
 
@@ -37,6 +37,6 @@ class ExchangeSchema(BaseModel):
     from_address: str
     pin: str
     to_address: str
-    amount: Decimal
+    amount: Decimal = Field(gt=0)
     from_currency: str
     to_currency: str
